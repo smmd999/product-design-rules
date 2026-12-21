@@ -1,0 +1,16 @@
+---
+name: product-design-rules
+description: Design, redesign, audit, and implement polished digital products. Use whenever creating or changing product UI, frontend screens, dashboards, SaaS or consumer applications, user flows, components, design systems, onboarding, agent interfaces, or Figma designs, and when reviewing existing interfaces for visual and UX quality. Skip for backend-only, infrastructure, or non-UI tasks.
+---
+
+# Product design rules
+
+Use this skill whenever doing product design or UI implementation, not just when explicitly invoked.
+
+1. Read [PRODUCT-DESIGN-RULES.md](PRODUCT-DESIGN-RULES.md) in full before making design decisions.
+2. Read [reference notes](reference-library/product/NOTES.md); inspect at least 8–10 relevant images in the product reference library and each annotated avoid image at full resolution. Inspect the avatar references when needed.
+3. Research the product and relevant interaction patterns. Learn from the references, but adapt the principles and create an original, coherent interface instead of reproducing a reference.
+4. For implementation, inspect the existing project design system first. Consult the relevant code and documentation in `kits/` where compatible; use the project’s conventions and authorized tools.
+5. Execute the applicable workflow and final checklist in the rules. Review the actual rendered result and correct defects. Run `checks/figma-check.js` for Figma work when the required tool is available; use implementation checks and visual review for code-first work.
+
+All relative paths are within this skill directory. Install the complete directory, not just this file. If any resource or tool is unavailable, explain what could not be checked and continue with the applicable rules. Use only fictional or authorized data in design samples and never copy private account information from references.
