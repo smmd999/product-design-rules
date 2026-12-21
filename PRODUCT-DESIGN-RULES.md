@@ -64,6 +64,8 @@ Read this whole file before designing a product. Apply the design rules througho
 
 4.2. Do the same smart analysis for picking whether a product earns filled or stroked icons.
 
+4.2a. When using a collapsed sidebar icon, avoid the generic Figma collapsed-sidebar icon’s sharp corners. Use the same recognizable shape with slightly more rounded corners.
+
 4.3. The spectrum: serious enterprise end ← Phosphor … unique, clean libraries in the middle … regular Hugeicons … filled Lunicons → friendly, playful, bold end.
 
 ## 5. Avatars
@@ -80,7 +82,7 @@ Read this whole file before designing a product. Apply the design rules througho
 
 7.1. You may observe this through the vast reference library: borders around every minute element are never needed. Sometimes they are (panels, search bars, etc.), but many modern products avoid them on minor UI elements such as buttons, badges, reactions, avatars, etc.
 
-7.2. Never put a drop shadow on a prompt bar.
+7.2. Keep prompt bars flat: never use decorative strokes or drop shadows on them. Preserve necessary accessible focus indicators.
 
 7.3. Separate adjacent options with enough space to distinguish them. Never put vertical dividers between them.
 
@@ -166,7 +168,8 @@ Read this whole file before designing a product. Apply the design rules througho
 - [ ] Illustrations abstract, minimal, symmetrical, not doing the UI's job (6.1)
 - [ ] No soft gradients filling an empty background (6.2)
 - [ ] No borders on minor elements like buttons, badges, reactions, avatars (7.1)
-- [ ] No drop shadow on prompt bars (7.2)
+- [ ] Prompt bars are flat, with no decorative strokes or drop shadows (7.2)
+- [ ] Collapsed sidebar icons have slightly more rounded corners than the generic Figma icon (4.2a)
 - [ ] Adjacent options use spacing without vertical dividers (7.3)
 - [ ] Spacing and composition impeccable; nothing broken or misplaced (8.1)
 - [ ] Text sizes, colours, spacing, padding and tokens consistent (8.2)
