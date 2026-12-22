@@ -69,3 +69,5 @@ Each redesign started with one prompt: **“Redesign this product.”** No other
     <td><img src="examples/quizgecko/after.png" alt="QuizGecko after redesign" width="100%"></td>
   </tr>
 </table>
+
+Want me to adapt this workflow to your own product? [See my work](https://sarmad.design/results).
