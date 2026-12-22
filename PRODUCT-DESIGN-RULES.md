@@ -1,12 +1,12 @@
 # Product design rules
 
-Read this whole file before designing a product. Apply the design rules throughout; respect the user’s project requirements, existing design system, accessibility, and available tools. Figma-specific checks apply when working in Figma; use equivalent visual and implementation checks for code or other tools.
+Read this whole file before designing any product. Every rule is mandatory. Do not reinterpret, soften or skip any of them.
 
 ## Reference files
 
 | What | Path |
 |---|---|
-| Product references | `reference-library/product/` (read all of `NOTES.md` first, then look at at least 8–10 images, picking the ones that best fit the product) |
+| Product references | `reference-library/product/` (read all of `NOTES.md` first, then look at at least 15 images, picking the ones that best fit the product) |
 | User avatar style | `reference-library/avatar/dither-avatar.png` |
 | Subagent avatar shapes & motifs | `reference-library/avatar/subagent-avatar/` |
 | Patterns to avoid (annotated) | `avoid/` |
@@ -14,15 +14,13 @@ Read this whole file before designing a product. Apply the design rules througho
 
 ## 1. Study the references
 
-1.1. Always refer to the reference library and analyze things extremely closely, almost to an obsessive degree, to replicate the overall feel of the product, since most of the time, the "great" design "wow" factor comes from the last 20% of minute details, not the 80% that's clearly visible. You don't need to look at every reference: read all of `NOTES.md`, then look closely at at least 8–10 reference images, choosing the ones that best fit the product. You must still study every image in `avoid/` and read the text instructions. Consult the relevant kit documentation and component code as needed, not every file in every kit.
+1.1. Always refer to the reference library and analyze things extremely closely, almost to an obsessive degree, to replicate the overall feel of the product, since most of the time, the "great" design "wow" factor comes from the last 20% of minute details, not the 80% that's clearly visible. You don't need to look at every reference: read all of `NOTES.md`, then look closely at at least 15 reference images, choosing the ones that best fit the product. You must still study every image in `avoid/` and read the text instructions. Consult the relevant kit documentation and component code as needed, not every file in every kit.
 
 1.2. Most of the time, the product design will be a redesign of an existing product, from a screenshot that's given to you. Do not strictly follow the design patterns of that screenshot, because they likely led to a bad product (which is why we are redesigning it). Make our redesign a lot more polished and trustable, and solve its original problems. You are allowed to remove redundant and stupid labels from the original product design (pre-redesign), like "Free, no cost", since why would that have to be on the product? Think of it from the lens of a product designer designing enterprise applications, etc.
 
 1.3. If you are designing a product that doesn't fit cleanly into any of the buckets of the references, go online and research the industry leaders with great design in that industry, and borrow from their actual UI, instead of making something half-assed and "frankensteined" from the references.
 
-1.4. Study every image in `avoid/`. Each one shows patterns to avoid, with visual annotations. Never use those patterns.
-
-1.4a. Inspect each selected reference and every avoid image individually or on a contact sheet (frame sheet) of at most 3 columns by 2 rows, with up to 6 images per sheet. Keep every image at its original resolution. Zoom in to inspect borders, radii, spacing, icon and type scale, states and annotations. If the viewer downscales the sheet or obscures details, open the affected images individually at full resolution.
+1.4. Review the selected references and every image in `avoid/` on contact sheets of at most 3 columns by 2 rows (6 images per sheet). Keep every image at its original resolution. Zoom in to inspect borders, radii, spacing, icon and type scale, states and annotations. If the viewer downscales the sheet or obscures details, open the affected images individually at full resolution. Avoid the patterns marked in the annotations.
 
 1.5. When redesigning, you are not allowed to change the entire brand's essence or feel. Stick to it. Small hex, hue or colour palette changes are okay, as long as you don't jump to a different colour: purple to red or green to blue is not allowed. Green to lime, purple to lavender, blue to sky blue, etc. are acceptable examples.
 
@@ -64,9 +62,7 @@ Read this whole file before designing a product. Apply the design rules througho
 
 4.2. Do the same smart analysis for picking whether a product earns filled or stroked icons.
 
-4.2a. When using a collapsed sidebar icon, avoid the generic Figma collapsed-sidebar icon’s sharp corners. Use the same recognizable shape with slightly more rounded corners.
-
-4.3. The spectrum: serious enterprise end ← Phosphor … unique, clean libraries in the middle … regular Hugeicons … filled Lunicons → friendly, playful, bold end.
+4.2a. When using a collapsed sidebar icon, avoid the generic Phosphor collapsed-sidebar icon’s sharp corners. Use the same recognizable shape with slightly more rounded corners.
 
 ## 5. Avatars
 
@@ -82,9 +78,13 @@ Read this whole file before designing a product. Apply the design rules througho
 
 7.1. You may observe this through the vast reference library: borders around every minute element are never needed. Sometimes they are (panels, search bars, etc.), but many modern products avoid them on minor UI elements such as buttons, badges, reactions, avatars, etc.
 
-7.2. **Never use visually dominant, bright or high-contrast strokes on prompt bars or large cards.** Prefer flat, borderless surfaces. If a stroke is needed, use a faint colour, a 0.5px stroke, or both, as appropriate to the rendered design. Never put drop shadows on prompt bars. Preserve necessary accessible focus indicators.
+7.2. **Never use visually dominant, bright or high-contrast strokes on prompt bars or large cards.** Prefer flat, borderless surfaces. If a stroke is needed, use a faint colour, a 0.5px stroke, or both, as appropriate to the rendered design. Never put drop shadows on prompt bars.
 
 7.3. Separate adjacent options with enough space to distinguish them. Never put vertical dividers between them.
+
+7.4. In a composer, give adjacent icons for attachments, permissions and mode selection the same size, weight and colour, with even spacing. Prefer icons alone when the action is clear. When the selected value matters, such as the model or intelligence level, show it as text and omit the icon if it adds no information.
+
+7.5. In light or dark mode, use the [portfolio button styles](reference-library/product/portfolio-buttons.css) when a key action needs a little more depth. Choose the light “Get in touch” or charcoal “Send” finish for contrast with the surface. Borrow only the surface gradient, 1px gradient edge, inset top highlight, two soft shadows, label colour and interaction states. Keep the product’s own button size, spacing, corner radius and typography. Use the split version only when the action has a related menu. Its recessed seam belongs inside the button and is the exception to 7.3.
 
 ## 8. Spacing, layout & consistency
 
@@ -98,7 +98,7 @@ Read this whole file before designing a product. Apply the design rules througho
 - Make the gap the same on all four sides, and measure it in the design or rendered implementation before showing.
 - This rule never applies to the presentation slide (10.7).
 
-8.4. Always use Figma Auto Layout for screens, sections, components and their contents. Use nested Auto Layout frames, padding, gaps, alignment and appropriate Hug, Fill or Fixed sizing so the layout holds up when text or frame sizes change. Never manually position layers with x/y coordinates or turn on “Ignore auto layout” (absolute positioning) unless that specific element genuinely needs to float, Auto Layout causes a concrete layout problem, or there is no efficient way to achieve the result with Auto Layout. Keep all other elements in Auto Layout.
+8.4. When working in Figma, always use Auto Layout for screens, sections, components and their contents. Use nested Auto Layout frames, padding, gaps, alignment and appropriate Hug, Fill or Fixed sizing so the layout holds up when text or frame sizes change. Never manually position layers with x/y coordinates or turn on “Ignore auto layout” (absolute positioning) unless that specific element genuinely needs to float, Auto Layout causes a concrete layout problem, or there is no efficient way to achieve the result with Auto Layout. Keep all other elements in Auto Layout.
 
 ## 9. Mindset
 
@@ -108,7 +108,7 @@ Read this whole file before designing a product. Apply the design rules througho
 
 ## 10. Workflow
 
-10.1. Use the deliverable and tools requested by the user. For a new Figma design, create a file in the user-authorized workspace or team; never assume another person’s workspace or account. Frames in Figma must be editable layers, not raster screenshots. For code-first work, design and build in the project itself; Figma is not required.
+10.1. Design in code first. For code-only requests, skip Figma entirely. Import the finished design into Figma only if needed.
 
 10.1a. When iterating in Figma, make changes and replacements directly on the original frames. Don't make new v2 frames or copies unless the user asks for them.
 
@@ -116,7 +116,7 @@ Read this whole file before designing a product. Apply the design rules througho
 
 10.3. For a coded design, use the project’s normal local preview or a supported equivalent; do not deploy publicly without authorization.
 
-10.4. If a company logo is needed, download the official logo as an SVG from the company's own site. Use permitted brand assets and respect the company’s usage guidelines; do not assume permission to access private resources.
+10.4. If a company logo is needed, download the official logo as an SVG from the company's own site.
 
 10.5. When you finish a product design, show the user a high-resolution screenshot or preview when the available tools support it.
 
@@ -138,14 +138,18 @@ Read this whole file before designing a product. Apply the design rules througho
 
 10.12. Use Bencho blocks (`kits/bencho/`) regularly, wherever one fits: toggles, sliders, counters, reactions, toasts, OTP inputs, slide-to-confirm, docks, carousels, voice notes and the like. Reach for them especially on playful, friendly and consumer products, where their motion and character belong. Use their real code and tokens, restyled to the brand. Check the live demo at `https://bencho.dev/blocks/<block>` first.
 
-10.13. Before showing a Figma design, when the necessary Figma tool is available, run the automatic checker: paste `checks/figma-check.js` as the code of one `use_figma` call on the project's Figma file (set `PAGE` at the top if needed). It is read-only and prints PASS or FAIL for each measurable rule. Paste its full output in chat. Review the result, explain any genuine exception or unavailable check, and fix actionable FAIL results and run it again. For coded designs, run the project’s checks and visually test the rendered UI instead. For it to work, name the prompt bar frame "Prompt bar", its send button "Send", the sidebar "Sidebar", and slides "Slide / <screen>". The checker can't judge hierarchy, taste or the references, so the checklist below still applies.
+10.13. **Final review — reread the full instructions against the finished work.** After the last implementation or Figma edit and before presenting anything, reopen and reread `SKILL.md`, this entire file including the checklist, and `reference-library/product/NOTES.md` from beginning to end. Reread the user's brief and any project or workflow instructions in full. Do this even if you read them at the start. A summary or the checklist alone cannot replace this second reading.
+
+- Put the final render of each screen beside the closest product references and revisit the annotated avoid examples. Go through every instruction in order and compare each applicable rule with what is actually visible or interactive. Inspect the whole screen at normal size, then zoom into individual controls, spacing, edges, typography and states.
+- Check whether the main task is clear, related controls feel connected, and secondary information can be disclosed when needed. Compare the most important components directly with their references. Test relevant states such as an empty composer, a populated composer and a disabled send action.
+- Fix discrepancies, render again and verify the affected rules and screens. Refresh any Figma captures and exports affected by edits. Run the project's normal build and interaction tests for code changes. Report any remaining limitations briefly.
 
 ## Before you show any design, check each one
 
-- [ ] Ran the applicable automated checks; fixed failures and disclosed any unavailable checks or exceptions (10.13)
-- [ ] Inspected every avoid image and at least 8–10 references at full resolution, individually or on sheets up to 3×2, and zoomed in to check details (1.4a)
+- [ ] Reread the instructions in full and compared every applicable rule with each final render, corrected discrepancies and verified the result (10.13)
+- [ ] Inspected every avoid image and at least 15 references on contact sheets up to 3×2, zooming in and opening individual images if details were unclear (1.4)
 
-- [ ] Read all of `NOTES.md`, every avoid image, and at least 8–10 best-fitting references closely (1.1)
+- [ ] Read all of `NOTES.md`, every avoid image, and at least 15 best-fitting references closely (1.1)
 - [ ] Redesign fixes the original's problems instead of copying its patterns; more polished and trustable; redundant labels from the original removed (1.2)
 - [ ] If no reference fits, researched the industry's best-designed leaders and borrowed from their real UI (1.3)
 - [ ] None of the patterns in `avoid/` (1.4)
@@ -163,21 +167,22 @@ Read this whole file before designing a product. Apply the design rules througho
 - [ ] Non-boring typeface picked from the fonts available and licensed for the project; never stock Inter; 2–3 families only with clear separate roles (3.1)
 - [ ] Text colours are neutral and the design uses no Instrument Serif (3.3, 3.4)
 - [ ] No decorative mono text; mono only for real code, if at all (3.2)
-- [ ] Icon library chosen on the spectrum for the product's feel, no generic Lucide/Tabler/Feather/Heroicons; filled vs stroked chosen deliberately (4.1, 4.2, 4.3)
+- [ ] Icon library chosen on the spectrum for the product's feel, no generic Lucide/Tabler/Feather/Heroicons; filled vs stroked chosen deliberately (4.1, 4.2)
 - [ ] No initials avatars; dither-style avatars (5.1)
 - [ ] Illustrations abstract, minimal, symmetrical, not doing the UI's job (6.1)
 - [ ] No soft gradients filling an empty background (6.2)
-- [ ] No borders on minor elements like buttons, badges, reactions, avatars (7.1)
+- [ ] Minor controls, badges, reactions and avatars stay borderless unless using the portfolio button finish on a key action (7.1, 7.5)
 - [ ] Prompt bars and large cards are flat and preferably borderless. Any strokes are subtle, and prompt bars have no drop shadows (7.2)
-- [ ] Collapsed sidebar icons have slightly more rounded corners than the generic Figma icon (4.2a)
-- [ ] Adjacent options use spacing without vertical dividers (7.3)
+- [ ] Adjacent composer icons match in size, weight, colour and spacing. Labels and icons each add useful information (7.4)
+- [ ] Collapsed sidebar icons have slightly more rounded corners than the generic Phosphor icon (4.2a)
+- [ ] Adjacent options use spacing without vertical dividers except inside the split button (7.3, 7.5)
 - [ ] Spacing and composition impeccable; nothing broken or misplaced (8.1)
 - [ ] Text sizes, colours, spacing, padding and tokens consistent (8.2)
 - [ ] Nested panels with a gap of 24px or less: concentric corners, matching strokes, gap measured equal on all four sides (8.3)
 - [ ] Auto Layout used throughout Figma. Checked every manually or absolutely positioned layer against the exceptions in 8.4 and tested resizing and text changes.
-- [ ] Used the requested design or coding environment; Figma frames are editable and in an authorized workspace (10.1)
+- [ ] Designed in code first and imported into Figma only if needed (10.1)
 - [ ] Iterations edited on the original frames, no new v2 copies unless asked (10.1a)
-- [ ] Desktop frames at 1600×900 or another 16:9 resolution (10.2)
+- [ ] Desktop product screens at 1600×900 or another 16:9 resolution (10.2)
 - [ ] Coded designs use an authorized local or supported preview (10.3)
 - [ ] Any company logo is the official SVG from the company's own site (10.4)
 - [ ] High-res screenshot of the finished design shown in chat (10.5)

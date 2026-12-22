@@ -10,7 +10,7 @@ import sys
 
 out = Path(sys.argv[1]).expanduser().resolve()
 repo = Path(sys.argv[2]).resolve()
-for resource in ("SKILL.md", "PRODUCT-DESIGN-RULES.md", "reference-library", "avoid", "kits", "checks"):
+for resource in ("SKILL.md", "PRODUCT-DESIGN-RULES.md", "reference-library", "avoid", "kits"):
     if not (repo / resource).exists():
         sys.exit(f"Missing skill resource: {resource}")
 out.parent.mkdir(parents=True, exist_ok=True)
@@ -20,7 +20,8 @@ end = b"<!-- END generated product design rules -->"
 body = f"""# Product design: read the rules first
 
 For tasks involving product design, redesign, UI implementation or visual review,
-read and follow {repo / 'SKILL.md'} and {repo / 'PRODUCT-DESIGN-RULES.md'}.
+use the code-first workflow and final full reread in the skill on the main branch.
+Read and follow {repo / 'SKILL.md'} and {repo / 'PRODUCT-DESIGN-RULES.md'}.
 Resolve all reference paths relative to {repo}. Skip this instruction for
 backend-only, infrastructure, and other non-UI tasks.
 """.encode()
