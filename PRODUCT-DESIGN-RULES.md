@@ -1,12 +1,12 @@
 # Product design rules
 
-Read this whole file before designing a product. Apply the design rules throughout; respect the user’s project requirements, existing design system, accessibility, and available tools. Figma-specific checks apply when working in Figma; use equivalent visual and implementation checks for code or other tools.
+Read this whole file before designing any product. Every rule is mandatory. Do not reinterpret, soften or skip any of them.
 
 ## Reference files
 
 | What | Path |
 |---|---|
-| Product references | `reference-library/product/` (read all of `NOTES.md` first, then look at at least 8–10 images, picking the ones that best fit the product) |
+| Product references | `reference-library/product/` (read all of `NOTES.md` first, then look at at least 15 images, picking the ones that best fit the product) |
 | User avatar style | `reference-library/avatar/dither-avatar.png` |
 | Subagent avatar shapes & motifs | `reference-library/avatar/subagent-avatar/` |
 | Patterns to avoid (annotated) | `avoid/` |
@@ -14,7 +14,7 @@ Read this whole file before designing a product. Apply the design rules througho
 
 ## 1. Study the references
 
-1.1. Always refer to the reference library and analyze things extremely closely, almost to an obsessive degree, to replicate the overall feel of the product, since most of the time, the "great" design "wow" factor comes from the last 20% of minute details, not the 80% that's clearly visible. You don't need to look at every reference: read all of `NOTES.md`, then look closely at at least 8–10 reference images, choosing the ones that best fit the product. You must still study every image in `avoid/` and read the text instructions. Consult the relevant kit documentation and component code as needed, not every file in every kit.
+1.1. Always refer to the reference library and analyze things extremely closely, almost to an obsessive degree, to replicate the overall feel of the product, since most of the time, the "great" design "wow" factor comes from the last 20% of minute details, not the 80% that's clearly visible. You don't need to look at every reference: read all of `NOTES.md`, then look closely at at least 15 reference images, choosing the ones that best fit the product. You must still study every image in `avoid/` and read the text instructions. Consult the relevant kit documentation and component code as needed, not every file in every kit.
 
 1.2. Most of the time, the product design will be a redesign of an existing product, from a screenshot that's given to you. Do not strictly follow the design patterns of that screenshot, because they likely led to a bad product (which is why we are redesigning it). Make our redesign a lot more polished and trustable, and solve its original problems. You are allowed to remove redundant and stupid labels from the original product design (pre-redesign), like "Free, no cost", since why would that have to be on the product? Think of it from the lens of a product designer designing enterprise applications, etc.
 
@@ -108,7 +108,11 @@ Read this whole file before designing a product. Apply the design rules througho
 
 ## 10. Workflow
 
-10.1. Use the deliverable and tools requested by the user. For a new Figma design, create a file in the user-authorized workspace or team; never assume another person’s workspace or account. Frames in Figma must be editable layers, not raster screenshots. For code-first work, design and build in the project itself; Figma is not required.
+10.1. **Build in code first.** Codex and Claude follow the same workflow for new screens, redesigns and UI changes, including work destined for Figma. Respect the user's requested deliverable, existing design system and accessibility requirements. For review-only tasks, inspect the existing result without rebuilding it.
+
+1. Inspect the project's components, fonts and styles. Build the design in the existing stack, or create a local HTML/CSS or React prototype for a standalone concept. Use the real components and states from the appropriate kit (10.11). A script that draws layers directly in Figma does not count as a coded UI.
+2. Render the working screen first at the target size. Compare it with the closest references, refine the hierarchy and details in code, and test the interactions before carrying the design across the other requested screens. Keep the source.
+3. For Figma delivery, capture or import the rendered UI as editable layers into the authorized file or team. Apply Auto Layout (8.4). Compare each Figma frame side by side with its source render. Fix differences in typography, spacing, assets, fills and controls, preserving user edits. For code-only delivery, finish in the project without creating a Figma file.
 
 10.1a. When iterating in Figma, make changes and replacements directly on the original frames. Don't make new v2 frames or copies unless the user asks for them.
 
@@ -138,14 +142,18 @@ Read this whole file before designing a product. Apply the design rules througho
 
 10.12. Use Bencho blocks (`kits/bencho/`) regularly, wherever one fits: toggles, sliders, counters, reactions, toasts, OTP inputs, slide-to-confirm, docks, carousels, voice notes and the like. Reach for them especially on playful, friendly and consumer products, where their motion and character belong. Use their real code and tokens, restyled to the brand. Check the live demo at `https://bencho.dev/blocks/<block>` first.
 
-10.13. Before showing a Figma design, when the necessary Figma tool is available, run the automatic checker: paste `checks/figma-check.js` as the code of one `use_figma` call on the project's Figma file (set `PAGE` at the top if needed). It is read-only and prints PASS or FAIL for each measurable rule. Paste its full output in chat. Review the result, explain any genuine exception or unavailable check, and fix actionable FAIL results and run it again. For coded designs, run the project’s checks and visually test the rendered UI instead. For it to work, name the prompt bar frame "Prompt bar", its send button "Send", the sidebar "Sidebar", and slides "Slide / <screen>". The checker can't judge hierarchy, taste or the references, so the checklist below still applies.
+10.13. **Final review — reread the full instructions against the finished work.** After the last implementation or Figma edit and before presenting anything, reopen and reread `SKILL.md`, this entire file including the checklist, and `reference-library/product/NOTES.md` from beginning to end. Reread the user's brief and any project or workflow instructions in full. Do this even if you read them at the start. A summary or the checklist alone cannot replace this second reading.
+
+- Put the final render of each screen beside the closest product references and revisit the annotated avoid examples. Go through every instruction in order and compare each applicable rule with what is actually visible or interactive. Inspect the whole screen at normal size, then zoom into individual controls, spacing, edges, typography and states.
+- Check whether the main task is clear, related controls feel connected, and secondary information can be disclosed when needed. Compare the most important components directly with their references. Test relevant states such as an empty composer, a populated composer and a disabled send action.
+- Fix discrepancies, render again and verify the affected rules and screens. Refresh any Figma captures and exports affected by edits. Run the project's normal build and interaction tests for code changes. Report any remaining limitations briefly.
 
 ## Before you show any design, check each one
 
-- [ ] Ran the applicable automated checks; fixed failures and disclosed any unavailable checks or exceptions (10.13)
-- [ ] Inspected every avoid image and at least 8–10 references at full resolution, individually or on sheets up to 3×2, and zoomed in to check details (1.4a)
+- [ ] Reread the instructions in full and compared every applicable rule with each final render, corrected discrepancies and verified the result (10.13)
+- [ ] Inspected every avoid image and at least 15 references at full resolution, individually or on sheets up to 3×2, and zoomed in to check details (1.4a)
 
-- [ ] Read all of `NOTES.md`, every avoid image, and at least 8–10 best-fitting references closely (1.1)
+- [ ] Read all of `NOTES.md`, every avoid image, and at least 15 best-fitting references closely (1.1)
 - [ ] Redesign fixes the original's problems instead of copying its patterns; more polished and trustable; redundant labels from the original removed (1.2)
 - [ ] If no reference fits, researched the industry's best-designed leaders and borrowed from their real UI (1.3)
 - [ ] None of the patterns in `avoid/` (1.4)
@@ -175,7 +183,7 @@ Read this whole file before designing a product. Apply the design rules througho
 - [ ] Text sizes, colours, spacing, padding and tokens consistent (8.2)
 - [ ] Nested panels with a gap of 24px or less: concentric corners, matching strokes, gap measured equal on all four sides (8.3)
 - [ ] Auto Layout used throughout Figma. Checked every manually or absolutely positioned layer against the exceptions in 8.4 and tested resizing and text changes.
-- [ ] Used the requested design or coding environment; Figma frames are editable and in an authorized workspace (10.1)
+- [ ] Built, rendered and refined the UI in code first. For Figma delivery, verified editable layers against the source render in the authorized workspace (10.1)
 - [ ] Iterations edited on the original frames, no new v2 copies unless asked (10.1a)
 - [ ] Desktop frames at 1600×900 or another 16:9 resolution (10.2)
 - [ ] Coded designs use an authorized local or supported preview (10.3)
