@@ -22,7 +22,7 @@ Read this whole file before designing a product. Apply the design rules througho
 
 1.4. Study every image in `avoid/`. Each one shows patterns to avoid, with visual annotations. Never use those patterns.
 
-1.4a. Open each reference you pick and every avoid image one at a time, at full resolution, and zoom into its details (borders, radii, spacing, icon and type scale, states). Never make contact sheets, grids or montages, and never shrink images so you can see many at once. The entire point of the references is to look at them SO closely; a low-res overview tells you nothing.
+1.4a. Inspect each selected reference and every avoid image individually or on a contact sheet (frame sheet) of at most 3 columns by 2 rows, with up to 6 images per sheet. Keep every image at its original resolution. Zoom in to inspect borders, radii, spacing, icon and type scale, states and annotations. If the viewer downscales the sheet or obscures details, open the affected images individually at full resolution.
 
 1.5. When redesigning, you are not allowed to change the entire brand's essence or feel. Stick to it. Small hex, hue or colour palette changes are okay, as long as you don't jump to a different colour: purple to red or green to blue is not allowed. Green to lime, purple to lavender, blue to sky blue, etc. are acceptable examples.
 
@@ -82,7 +82,7 @@ Read this whole file before designing a product. Apply the design rules througho
 
 7.1. You may observe this through the vast reference library: borders around every minute element are never needed. Sometimes they are (panels, search bars, etc.), but many modern products avoid them on minor UI elements such as buttons, badges, reactions, avatars, etc.
 
-7.2. Keep prompt bars flat: never use decorative strokes or drop shadows on them. Preserve necessary accessible focus indicators.
+7.2. **Never use visually dominant, bright or high-contrast strokes on prompt bars or large cards.** Prefer flat, borderless surfaces. If a stroke is needed, use a faint colour, a 0.5px stroke, or both, as appropriate to the rendered design. Never put drop shadows on prompt bars. Preserve necessary accessible focus indicators.
 
 7.3. Separate adjacent options with enough space to distinguish them. Never put vertical dividers between them.
 
@@ -143,7 +143,7 @@ Read this whole file before designing a product. Apply the design rules througho
 ## Before you show any design, check each one
 
 - [ ] Ran the applicable automated checks; fixed failures and disclosed any unavailable checks or exceptions (10.13)
-- [ ] Looked at every avoid image and at least 8–10 references one by one, full resolution, zoomed in; no contact sheets or low-res overviews (1.4a)
+- [ ] Inspected every avoid image and at least 8–10 references at full resolution, individually or on sheets up to 3×2, and zoomed in to check details (1.4a)
 
 - [ ] Read all of `NOTES.md`, every avoid image, and at least 8–10 best-fitting references closely (1.1)
 - [ ] Redesign fixes the original's problems instead of copying its patterns; more polished and trustable; redundant labels from the original removed (1.2)
@@ -168,7 +168,7 @@ Read this whole file before designing a product. Apply the design rules througho
 - [ ] Illustrations abstract, minimal, symmetrical, not doing the UI's job (6.1)
 - [ ] No soft gradients filling an empty background (6.2)
 - [ ] No borders on minor elements like buttons, badges, reactions, avatars (7.1)
-- [ ] Prompt bars are flat, with no decorative strokes or drop shadows (7.2)
+- [ ] Prompt bars and large cards are flat and preferably borderless. Any strokes are subtle, and prompt bars have no drop shadows (7.2)
 - [ ] Collapsed sidebar icons have slightly more rounded corners than the generic Figma icon (4.2a)
 - [ ] Adjacent options use spacing without vertical dividers (7.3)
 - [ ] Spacing and composition impeccable; nothing broken or misplaced (8.1)
