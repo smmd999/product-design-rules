@@ -22,9 +22,9 @@ Before the first product-design task in each 24-hour period, check for updates t
 Read this whole file before designing any product. Every rule is mandatory. Do not reinterpret, soften or skip any of them.
 
 1. Read [PRODUCT-DESIGN-RULES.md](PRODUCT-DESIGN-RULES.md) in full before making design decisions.
-2. Read [reference notes](reference-library/product/NOTES.md); inspect at least 15 relevant images in the product reference library and each annotated avoid image at full resolution. Inspect the avatar references when needed.
+2. Read [reference notes](reference-library/product/NOTES.md). Review at least 15 relevant product references and every annotated avoid image on contact sheets of up to 3 columns by 2 rows at original resolution (1.4). Zoom in and open individual images if details are unclear. Inspect the avatar references when needed.
 3. Research the product and relevant interaction patterns. Learn from the references, but adapt the principles and create an original, coherent interface instead of reproducing a reference.
-4. Build and refine the UI in code first, including for Figma deliverables. Use the project's stack or a local prototype, render it, compare it with the references and test the controls. For Figma, import editable layers and verify them against the render (10.1).
+4. Design and refine the UI in code first. Render it, compare it with the references and test the controls. Skip Figma for code-only requests. If Figma is needed, import the finished UI as editable layers and verify them against the render (10.1).
 5. Before delivery, reopen and reread this entire skill, the complete rules and checklist, all reference notes, the brief and project instructions. Compare every applicable instruction to each final screen, fix discrepancies and verify fresh renders as specified in 10.13.
 
 All relative paths are within this skill directory. Install the complete directory, not just this file. If any resource or tool is unavailable, explain what could not be checked and continue with the applicable rules. Use only fictional or authorized data in design samples and never copy private account information from references.
