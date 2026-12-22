@@ -1,15 +1,15 @@
 ---
 name: product-design-rules
-description: EXPERIMENTAL variant. Design, redesign, audit, and implement polished digital products. Use whenever creating or changing product UI, frontend screens, dashboards, SaaS or consumer applications, user flows, components, design systems, onboarding, agent interfaces, or Figma designs, and when reviewing existing interfaces for visual and UX quality. Skip for backend-only, infrastructure, or non-UI tasks.
+description: Design, redesign, audit, and implement polished digital products. Use whenever creating or changing product UI, frontend screens, dashboards, SaaS or consumer applications, user flows, components, design systems, onboarding, agent interfaces, or Figma designs, and when reviewing existing interfaces for visual and UX quality. Skip for backend-only, infrastructure, or non-UI tasks.
 ---
 
-# Product design rules — experimental
+# Product design rules
 
-This opt-in experimental version may yield substantially different results from main. Use this skill whenever doing product design or UI implementation, not just when explicitly invoked.
+Use this skill whenever doing product design or UI implementation, not just when explicitly invoked.
 
 ## Daily update check
 
-Before the first product-design task in each 24-hour period, check for updates to this skill if the user has opted into automatic updates during installation. Keep the selected branch (`experimental`) and official upstream `https://github.com/smmd999/product-design-rules.git`; never switch branches automatically.
+Before the first product-design task in each 24-hour period, check for updates to this skill if the user has opted into automatic updates during installation. Keep the selected branch (`main`) and official upstream `https://github.com/smmd999/product-design-rules.git`; never switch branches automatically.
 
 - Store the last attempted check time locally outside the tracked repository, scoped to this installation. Skip checks within 24 hours; allow a manual update on request.
 - For a dedicated Git checkout, verify its upstream and branch, ensure the working tree is clean, then fetch the selected branch and fast-forward only (no reset, force, or overwrite of local edits). For installer-managed copies, use the supported update mechanism for this specific skill and branch only; if unavailable, ask before migrating to a dedicated checkout.
@@ -18,7 +18,7 @@ Before the first product-design task in each 24-hour period, check for updates t
 - Respect opt-out and version pins. No background scheduler is required: this check runs on first relevant use after the interval, not while the agent is idle.
 
 1. Read [PRODUCT-DESIGN-RULES.md](PRODUCT-DESIGN-RULES.md) in full before making design decisions.
-2. Read [reference notes](reference-library/product/NOTES.md); inspect 2–4 relevant images for small changes or 8–10 for full redesigns, plus relevant annotated avoid images at full resolution. Inspect the avatar references when needed.
+2. Read [reference notes](reference-library/product/NOTES.md); inspect at least 8–10 relevant images in the product reference library and each annotated avoid image at full resolution. Inspect the avatar references when needed.
 3. Research the product and relevant interaction patterns. Learn from the references, but adapt the principles and create an original, coherent interface instead of reproducing a reference.
 4. For implementation, inspect the existing project design system first. Consult the relevant code and documentation in `kits/` where compatible; use the project’s conventions and authorized tools.
 5. Execute the applicable workflow and final checklist in the rules. Review the actual rendered result and correct defects. Run `checks/figma-check.js` for Figma work when the required tool is available; use implementation checks and visual review for code-first work.

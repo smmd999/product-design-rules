@@ -193,8 +193,6 @@ if (fams.length > 3) fail(5, `${fams.length} families: ${fams.join(', ')}`);
 if (!screens.length) fail(26, 'no screens found (expected top-level 1600×900 frames)');
 
 // ---------- slides ----------
-const CHECK_SLIDES = false; // Set true only when presentation exports are requested.
-if (CHECK_SLIDES) {
 const after = slides.filter(sl => !isBefore(sl));
 if (after.length !== screens.length) fail(34, 'Expected one redesign slide per screen');
 if (!slides.some(isBefore)) fail(34, 'Missing blank before slide');
@@ -221,8 +219,6 @@ for (const sl of slides) {
   if (c) { const { s, l } = hsl(c); if (!((l >= 0.85 && s <= 0.45 && (s <= 0.08 || (hsl(c).h >= 20 && hsl(c).h <= 60))) || (l < 0.85 && s <= 0.06))) fail(35, `${sl.name} ${hex(c)} (use neutral, or soft cream/beige)`); }
 }
 
-}
-
 // ---------- report ----------
 const labels = {
   1: 'No ALL CAPS or letter-spaced labels', 2: 'No emojis (unless the feature needs them)', 3: 'No placeholder text',
@@ -241,7 +237,6 @@ const labels = {
 const out = [`Checked ${screens.length} screens and ${slides.length} slides on "${page.name}"`];
 let fails = 0;
 for (const k of Object.keys(labels).map(Number)) {
-  if (!CHECK_SLIDES && [33, 34, 35].includes(k)) continue;
   const f = R[k];
   if (!f) out.push(`PASS  ${k}. ${labels[k]}`);
   else { fails++; out.push(`FAIL  ${k}. ${labels[k]}`); for (const s of [...new Set(f)].slice(0, 4)) out.push(`        - ${s}`); if (new Set(f).size > 4) out.push(`        - and ${new Set(f).size - 4} more`); }

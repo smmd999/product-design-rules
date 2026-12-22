@@ -1,6 +1,4 @@
-# Product design for agents — experimental
-
-> **Experimental branch:** This opt-in version uses condensed rules and conditional workflows. It may yield substantially different results from main; quality and performance are not yet benchmarked. Use main for the stable version.
+# Product design for agents
 
 These instructions are for AI agents that design or redesign products.
 
@@ -11,14 +9,13 @@ They help coding agents make good designs, even without design taste. The skill 
 Send this prompt to your coding agent (Codex, Claude Code, Cursor, or another skill-capable agent):
 
 ```text
-Install the experimental branch at https://github.com/smmd999/product-design-rules/tree/experimental as a persistent product-design skill for yourself. Read its README, install the entire skill with all references and assets, and automatically use it whenever you design, redesign, audit, or implement product UI. Enable automatic update checks before the first product-design task every 24 hours, keeping the selected branch. Verify that the skill, bundled resources and update configuration are available after installation.
+Install https://github.com/smmd999/product-design-rules as a persistent product-design skill for yourself. Read its README, install the entire skill with all references and assets, and automatically use it whenever you design, redesign, audit, or implement product UI. Enable automatic update checks before the first product-design task every 24 hours, keeping the selected branch. Verify that the skill, bundled resources and update configuration are available after installation.
 ```
 
-Or clone this branch and install locally with the [skills CLI](https://github.com/vercel-labs/skills):
+Or install directly with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-git clone --branch experimental --single-branch https://github.com/smmd999/product-design-rules.git
-npx skills@latest add ./product-design-rules --skill product-design-rules -g
+npx skills@latest add smmd999/product-design-rules --skill product-design-rules -g
 ```
 
 Select your agent when prompted. Omit `-g` to install only in the current project. If the agent doesn't support that installer, clone/download the repository into the agent's supported skill location as `product-design-rules/`. Keep the whole directory intact, including [SKILL.md](SKILL.md), the rules, references, avoid images, kits and checks. Confirm the agent can discover the skill; start a new session if its skill list is cached.
@@ -29,7 +26,7 @@ Installation requires the agent to have access to the repository and permission 
 
 ## Automatic updates (opt-in)
 
-The installation prompt opts into a daily update check. On the first design task after 24 hours, the agent checks the official repository and refreshes this skill if a newer version is available. It stays on `experimental`. This is an agent-triggered check, not a background service; idle agents do not update until used. Users can opt out or pin a version at any time.
+The installation prompt opts into a daily update check. On the first design task after 24 hours, the agent checks the official repository and refreshes this skill if a newer version is available. It stays on `main`. This is an agent-triggered check, not a background service; idle agents do not update until used. Users can opt out or pin a version at any time.
 
 For reliable updates, prefer a dedicated Git checkout in the agent's supported skill directory, or a supported installer that can update this skill without updating unrelated skills. Record the selected branch and opt-in locally, and follow the update policy in [SKILL.md](SKILL.md). Existing users need to reinstall or refresh once to receive this policy. Never overwrite local edits or upload local information.
 
