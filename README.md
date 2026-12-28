@@ -72,4 +72,4 @@ Each redesign started with one prompt: **“Redesign this product.”** No other
   </tr>
 </table>
 
-Want me to adapt this workflow to your own product? [See my work](https://sarmad.design/results).
+Want me to adapt this workflow to your own product? [See my work](https://sarmad.design).
