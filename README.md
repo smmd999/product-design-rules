@@ -4,6 +4,8 @@ These instructions are for AI agents that design or redesign products.
 
 They help coding agents make good designs, even without design taste. The skill includes [the rules](PRODUCT-DESIGN-RULES.md), visual references, patterns to avoid, component kits and a final visual review.
 
+[See a runnable example of a component check](https://github.com/smmd999/smmd999/tree/main/example) · [Hire me to adapt the workflow](https://sarmad.design/machine/#services)
+
 ## Install once
 
 Send this prompt to your coding agent (Codex, Claude Code, Cursor, or another skill-capable agent):
@@ -72,4 +74,8 @@ Each redesign started with one prompt: **“Redesign this product.”** No other
   </tr>
 </table>
 
-Want me to adapt this workflow to your own product? [See my work](https://sarmad.design).
+### Work with Sarmad
+
+For a client example, see [Gutfix’s iOS redesign and design system](https://sarmad.design/gutfix/). The redesign examples above are demonstrations.
+
+I’m [Sarmad A](https://github.com/smmd999), an independent design engineer in Toronto. I redesign startup products, ship the changes in your repository and set up design systems for your team and coding agents. [Services and pricing](https://sarmad.design/machine/#services) · [Free video audit](https://sarmad.design/audit/)
